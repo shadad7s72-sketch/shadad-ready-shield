@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: shield-backend
+    rootDir: server
+    env: node
+    buildCommand: "npm install"
+    startCommand: "node index.js"
+
+  - type: static
+    name: shield-frontend
+    rootDir: client
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: "dist"
+    envVars:
+      - key: VITE_API_URL
+        value: https://shield-backend.onrender.com
